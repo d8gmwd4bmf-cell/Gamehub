@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d14">
 <title>2-2 게임 아케이드 · ARCADE HUB</title>
-<meta name="description" content="2-2 게임 아케이드! 6개의 게임을 한곳에서! 김병철 강화하기 · 동스데이: 오픈월드 RPG · SPIDER-MAN: 민규의 구출 작전 · EARTH DOMINION · 동현의 패딩 찾기 · 없는 아이">
+<meta name="description" content="2-2 게임 아케이드! 7개의 게임을 한곳에서! 김병철 강화하기 · 동스데이: 오픈월드 RPG · SPIDER-MAN: 민규의 구출 작전 · EARTH DOMINION · 동현의 패딩 찾기 · 없는 아이 · 미연시: 미인규 연애 시뮬레이터">
 <meta property="og:title" content="2-2 게임 아케이드 · ARCADE HUB">
-<meta property="og:description" content="김병철 강화하기 · 동스데이: 오픈월드 RPG · SPIDER-MAN: 민규의 구출 작전 · EARTH DOMINION · 동현의 패딩 찾기 · 없는 아이 — 6개의 게임을 한곳에서!">
+<meta property="og:description" content="김병철 강화하기 · 동스데이: 오픈월드 RPG · SPIDER-MAN: 민규의 구출 작전 · EARTH DOMINION · 동현의 패딩 찾기 · 없는 아이 · 미연시: 미인규 연애 시뮬레이터 — 7개의 게임을 한곳에서!">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +74,8 @@
   /* ── grid ── */
   .grid{display:grid;grid-template-columns:1fr;gap:22px;margin:30px 0 0}
   @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr);gap:26px}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr);gap:26px}
+    .grid>.card:last-child:nth-child(3n+1){grid-column:2}}
 
   /* ── card ── */
   .card{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
@@ -122,6 +123,8 @@
   .t-earth{--accent:#ff9f1c;--accent-2:#e85d2a;--glow:rgba(255,159,28,.42)}
   .t-padding{--accent:#3b82f6;--accent-2:#f43f5e;--glow:rgba(59,130,246,.45)}
   .t-horror{--accent:#e11d48;--accent-2:#14b8a6;--glow:rgba(225,29,72,.42)}
+  .t-dating{--accent:#ff3d9a;--accent-2:#ffc247;--glow:rgba(255,61,154,.42)}
+  .t-dating .play{background:linear-gradient(135deg,var(--accent) 0%,#a855f7 52%,var(--accent-2) 100%);box-shadow:0 12px 28px -10px var(--accent),inset 0 1px 0 rgba(255,255,255,.35)}
 
   footer{margin:40px auto 0;text-align:center;padding:22px 16px 0;border-top:1px solid var(--line);max-width:560px}
   footer .made{font-size:14px;font-weight:700;color:#cdd5ef;margin:0 0 8px}
@@ -136,9 +139,9 @@
   <header>
     <span class="retro"><span class="dot"></span>ARCADE HUB<span class="dot"></span></span>
     <h1>2-2 게임 아케이드</h1>
-    <p class="sub">6개의 게임을 한곳에서 바로 플레이!</p>
+    <p class="sub">7개의 게임을 한곳에서 바로 플레이!</p>
     <div class="chips">
-      <span class="chip hot">6 GAMES</span>
+      <span class="chip hot">7 GAMES</span>
       <span class="chip">FREE PLAY</span>
       <span class="chip">MOBILE OK</span>
     </div>
@@ -256,6 +259,26 @@
         <h2>없는 아이</h2>
         <p class="desc">THE MISSING CHILD — 그날 저녁, 다섯 살 동생이 사라졌다. 단서와 열쇠, 퍼즐을 찾아 ‘아무도 없는 학교’ 어둠 속에서 동생의 흔적을 쫓아라.</p>
         <a class="play" href="https://night-school-horror.onrender.com/" target="_blank" rel="noopener">
+          <span class="ps">PLAY</span><span class="txt">▶ 지금 플레이</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 07 미연시: 미인규 연애 시뮬레이터 -->
+    <article class="card t-dating">
+      <div class="cover">
+        <span class="num">07</span>
+        <img src="assets/mingyu-dating-sim.jpg" width="1200" height="750" alt="미연시: 미인규 연애 시뮬레이터 — 3D 민규와 육성 화면" loading="eager" decoding="async">
+        <div class="genres">
+          <span class="gtag">3D 캐릭터 육성</span>
+          <span class="gtag alt">수능 4점 · 아재개그</span>
+          <span class="gtag">22명 도감</span>
+        </div>
+      </div>
+      <div class="body">
+        <h2>미연시: 미인규 연애 시뮬레이터</h2>
+        <p class="desc">민규의 8가지 능력치를 키워 22명의 여자친구에 도전하라! 햄버거 알바·수능 4점 수학·아재개그 61제·미니게임 4종, 실시간 변신 3D 민규.</p>
+        <a class="play" href="https://d8gmwd4bmf-cell.github.io/Mingyu-girlfriend/?v=20261231a" target="_blank" rel="noopener">
           <span class="ps">PLAY</span><span class="txt">▶ 지금 플레이</span>
         </a>
       </div>
