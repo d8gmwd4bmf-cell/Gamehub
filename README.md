@@ -8,14 +8,14 @@
 | # | 게임 | 장르 | 커버 | 링크 |
 |---|---|---|---|---|
 | 01 | **김병철 강화하기** | 강화 시뮬레이션 · 26단계 히든 | `assets/kim-byungchul.jpg` | https://d8gmwd4bmf-cell.github.io/Kim-byung-chul-game/ |
-| 02 | **동스데이: 오픈월드 RPG** | 3D 오픈월드 RPG · 4개 보스전 | `assets/dongsday.jpg` | https://d8gmwd4bmf-cell.github.io/Dongsday/ |
+| 02 | **동스데이: 오픈월드 RPG** | 3D 오픈월드 RPG · 가로 모드 · 4개 보스전 | `assets/dongsday.jpg` | https://d8gmwd4bmf-cell.github.io/Dongsday/ |
 | 03 | **SPIDER-MAN: 민규의 구출 작전** | 2D 픽셀 슈팅 · 터치 전용 | `assets/spiderman-mingyu.jpg` | https://d8gmwd4bmf-cell.github.io/Spider-mingyu/ |
 
 ## 파일
 
 - `index.html` — 허브 페이지 (단일 HTML, CSS/JS 인라인)
 - `assets/kim-byungchul.jpg` — 1200×750, 실제 《김병철 강화하기》 플레이 화면 캡처(모바일 뷰) 앰비언트 커버
-- `assets/dongsday.jpg` — 1200×750, 《동스데이》 타이틀 화면 캡처 앰비언트 커버
+- `assets/dongsday.jpg` — 1200×750, 《동스데이》 가로 타이틀 화면 풀블리드 캡처 커버 (`?v=2`, 가로 게임 강조)
 - `assets/spiderman-mingyu.jpg` — 1200×750, 《SPIDER-MAN: 민규의 구출 작전》 타이틀 화면(16:10 크롭)
 
 ## 디자인
