@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<title>승준의 게임 아케이드 · ARCADE HUB</title>
+<meta name="description" content="김승준이 만든 3개의 게임을 한곳에서! 김병철 강화하기 · 동스데이: 오픈월드 RPG · SPIDER-MAN: 민규의 구출 작전">
+<meta property="og:title" content="승준의 게임 아케이드 · ARCADE HUB">
+<meta property="og:description" content="김병철 강화하기 · 동스데이: 오픈월드 RPG · SPIDER-MAN: 민규의 구출 작전 — 3개의 게임을 한곳에서!">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --bg:#0b0d14; --bg-2:#111524; --ink:#f4f6ff; --dim:#9aa3c0; --line:rgba(255,255,255,.10);
+    --f-display:'Black Han Sans','Pretendard',sans-serif;
+    --f-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+    --f-retro:'Press Start 2P',ui-monospace,monospace;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg);-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--f-body);
+    overflow-x:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+    padding-bottom:calc(28px + var(--safe-b));
+  }
+  /* ── animated backdrop: deep navy glow + starfield + floor grid ── */
+  .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 12% -10%, rgba(255,60,90,.22), transparent 60%),
+      radial-gradient(900px 520px at 88% 0%, rgba(139,92,246,.24), transparent 60%),
+      radial-gradient(1000px 600px at 50% 115%, rgba(34,211,238,.16), transparent 62%),
+      linear-gradient(180deg,#0b0d14 0%,#0d1020 55%,#0b0d14 100%);
+  }
+  .bg::before{content:"";position:absolute;inset:-40%;
+    background-image:
+      radial-gradient(1.6px 1.6px at 20px 30px,#fff 60%,transparent 100%),
+      radial-gradient(1.4px 1.4px at 120px 90px,#cfe3ff 60%,transparent 100%),
+      radial-gradient(1.8px 1.8px at 240px 160px,#fff 60%,transparent 100%),
+      radial-gradient(1.3px 1.3px at 340px 40px,#ffe7c2 60%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 420px 220px,#fff 60%,transparent 100%);
+    background-size:460px 320px;opacity:.55;animation:drift 70s linear infinite;
+  }
+  .bg::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-6%;height:46vh;
+    background-image:linear-gradient(rgba(120,140,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.16) 1px,transparent 1px);
+    background-size:56px 56px;transform:perspective(520px) rotateX(64deg);transform-origin:bottom center;
+    mask-image:linear-gradient(to top,#000 0%,transparent 88%);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 88%);
+    animation:grid 9s linear infinite;
+  }
+  @keyframes drift{to{transform:translateY(-320px)}}
+  @keyframes grid{to{background-position:0 56px,0 0}}
+
+  .wrap{width:min(1160px,100%);margin:0 auto;padding:0 18px}
+
+  /* ── header ── */
+  header{padding:calc(26px + env(safe-area-inset-top,0px)) 0 8px;text-align:center}
+  .retro{font-family:var(--f-retro);font-size:10px;letter-spacing:.14em;color:#ffd166;
+    text-shadow:0 0 14px rgba(255,209,102,.55);display:inline-flex;gap:10px;align-items:center}
+  .retro .dot{width:6px;height:6px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 12px #ff4d6d;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+  h1{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,9vw,66px);line-height:1.06;margin:14px 0 10px;
+    background:linear-gradient(180deg,#ffffff 12%,#a9c4ff 55%,#7c8cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 26px rgba(110,130,255,.45));letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:clamp(13.5px,3.6vw,16px);font-weight:600;margin:0}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+  .chip{font-family:var(--f-retro);font-size:8.5px;letter-spacing:.06em;padding:9px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:#dfe6ff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .chip.hot{color:#0b0d14;background:linear-gradient(135deg,#ffd166,#ff8fab);border:0;box-shadow:0 0 22px rgba(255,140,170,.5)}
+
+  /* ── grid ── */
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;margin:30px 0 0}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr);gap:26px}}
+
+  /* ── card ── */
+  .card{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.028));
+    border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);
+    transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, border-color .28s}
+  .card::before{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;
+    background:radial-gradient(420px 220px at 50% -10%,var(--glow),transparent 70%);opacity:.9}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 30px 70px -22px var(--glow),0 0 0 1px var(--accent)}
+  @media(hover:none){.card:active{transform:scale(.985)}}
+
+  .cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a0b12}
+  .cover img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .cover img{transform:scale(1.05)}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,20,.05) 0%,rgba(11,13,20,0) 45%,rgba(11,13,20,.82) 100%)}
+  .num{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--f-retro);font-size:9px;padding:7px 9px;border-radius:8px;
+    background:rgba(11,13,20,.72);border:1px solid var(--accent);color:var(--accent);backdrop-filter:blur(6px);letter-spacing:.06em}
+  .genres{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;gap:6px;flex-wrap:wrap}
+  .gtag{font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:5px 10px;border-radius:999px;
+    background:rgba(11,13,20,.72);color:#fff;border:1px solid var(--accent);box-shadow:0 0 16px -4px var(--accent);backdrop-filter:blur(6px)}
+  .gtag.alt{border-color:var(--accent-2);box-shadow:0 0 16px -4px var(--accent-2)}
+
+  .body{position:relative;display:flex;flex-direction:column;gap:9px;padding:18px 18px 18px;flex:1}
+  .body h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(23px,5.6vw,27px);line-height:1.15;
+    color:#fff;text-shadow:0 0 26px var(--glow)}
+  .desc{margin:0;color:#c3cbe4;font-size:14.5px;line-height:1.55;font-weight:500;word-break:keep-all;flex:1}
+
+  .play{margin-top:8px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;
+    text-decoration:none;color:#fff;font-weight:900;font-size:17px;letter-spacing:.01em;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow:0 12px 28px -10px var(--accent),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s, filter .2s;position:relative;overflow:hidden}
+  .play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;transform:skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 3.4s ease-in-out infinite}
+  @keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+  .play:active{transform:scale(.97);filter:brightness(1.1)}
+  .play .ps{font-family:var(--f-retro);font-size:9px;letter-spacing:.04em}
+  .play .txt{text-shadow:0 2px 10px rgba(0,0,0,.35)}
+
+  /* game accent themes */
+  .t-kim{--accent:#ff5a5f;--accent-2:#ffc247;--accent-2b:#ffb020;--glow:rgba(255,90,95,.42)}
+  .t-dong{--accent:#a855f7;--accent-2:#22d3ee;--glow:rgba(168,85,247,.42)}
+  .t-spider{--accent:#ff2e88;--accent-2:#ff4b3e;--glow:rgba(255,46,136,.42)}
+
+  footer{margin:40px auto 0;text-align:center;padding:22px 16px 0;border-top:1px solid var(--line);max-width:560px}
+  footer .made{font-size:14px;font-weight:700;color:#cdd5ef;margin:0 0 8px}
+  footer .made b{background:linear-gradient(90deg,#ff6b81,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+  footer .retro{font-size:8px;color:#7f89ad;text-shadow:none}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <span class="retro"><span class="dot"></span>ARCADE HUB<span class="dot"></span></span>
+    <h1>승준의 게임 아케이드</h1>
+    <p class="sub">김승준이 직접 만든 게임 3개를 한곳에서 바로 플레이!</p>
+    <div class="chips">
+      <span class="chip hot">3 GAMES</span>
+      <span class="chip">FREE PLAY</span>
+      <span class="chip">MOBILE OK</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 01 김병철 강화하기 -->
+    <article class="card t-kim">
+      <div class="cover">
+        <span class="num">01</span>
+        <img src="assets/kim-byungchul.jpg" width="1200" height="750" alt="김병철 강화하기 게임 화면 — 세마고등학교 교정의 빨간 ㄱ 김병철" loading="eager" decoding="async">
+        <div class="genres">
+          <span class="gtag">강화 시뮬레이션</span>
+          <span class="gtag alt">26단계 히든</span>
+        </div>
+      </div>
+      <div class="body">
+        <h2>김병철 강화하기</h2>
+        <p class="desc">세마고 배경의 중독성 강화 게임! 1~25단계 신화·창조주 진화와 숨겨진 26단계 초월 강화까지.</p>
+        <a class="play" href="https://d8gmwd4bmf-cell.github.io/Kim-byung-chul-game/" target="_blank" rel="noopener">
+          <span class="ps">PLAY</span><span class="txt">▶ 지금 플레이</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 02 동스데이: 오픈월드 RPG -->
+    <article class="card t-dong">
+      <div class="cover">
+        <span class="num">02</span>
+        <img src="assets/dongsday.jpg" width="1200" height="750" alt="동스데이: 오픈월드 RPG 타이틀 화면" loading="eager" decoding="async">
+        <div class="genres">
+          <span class="gtag">3D 오픈월드 RPG</span>
+          <span class="gtag alt">4개 보스전</span>
+        </div>
+      </div>
+      <div class="body">
+        <h2>동스데이: 오픈월드 RPG</h2>
+        <p class="desc">닥터 동이 앗아간 패딩을 되찾아라! 세마고 4개 구역 보스전과 오프닝·엔딩 시네마틱.</p>
+        <a class="play" href="https://d8gmwd4bmf-cell.github.io/Dongsday/" target="_blank" rel="noopener">
+          <span class="ps">PLAY</span><span class="txt">▶ 지금 플레이</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 03 SPIDER-MAN: 민규의 구출 작전 -->
+    <article class="card t-spider">
+      <div class="cover">
+        <span class="num">03</span>
+        <img src="assets/spiderman-mingyu.jpg" width="1200" height="750" alt="SPIDER-MAN: 민규의 구출 작전 타이틀 화면" loading="eager" decoding="async">
+        <div class="genres">
+          <span class="gtag">2D 픽셀 슈팅</span>
+          <span class="gtag alt">터치 전용</span>
+        </div>
+      </div>
+      <div class="body">
+        <h2>SPIDER-MAN: 민규의 구출 작전</h2>
+        <p class="desc">거미줄과 기계 다리로 여자친구 8명을 구출하라! 닥터 솔로와의 최후의 결전까지.</p>
+        <a class="play" href="https://d8gmwd4bmf-cell.github.io/Spider-mingyu/" target="_blank" rel="noopener">
+          <span class="ps">PLAY</span><span class="txt">▶ 지금 플레이</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p class="made">Made with <b>김승준 &amp; 병철</b></p>
+    <span class="retro">© 2026 SEUNGTUN ARCADE</span>
+  </footer>
+</div>
+
+<script>
+  // 핀치 줌·더블탭 확대 방지 (스크롤은 그대로)
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  let lastTap = 0;
+  document.addEventListener('touchend', e => {
+    const now = Date.now();
+    if (now - lastTap < 300) e.preventDefault();
+    lastTap = now;
+  }, {passive:false});
+</script>
+</body>
+</html>
